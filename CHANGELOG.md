@@ -1,0 +1,22 @@
+# Aevum v1.0.0 Change Log:
+
+- feat: create timers (countdowns) and stopwatches (count-up) under `/aevum`
+- feat: scopes — `global`, `player`, or `team` instances of the same name (teams via Stella)
+- feat: targeting — act on a player, a team, `@all` at once, or your own instance when omitted
+- feat: time controls — `add`, `remove`, `set`, `pause`, `resume`, and stopwatch `reset`
+- feat: flexible duration parsing — `90`, `90s`, `5m`, `1h30m`, `2d`
+- feat: pause freezes the value — no downtime counted while paused, resumes exactly where it left off
+- feat: checkpoints (marks) — record named marks with their time and wall-clock timestamp; `mark`, `marks`, `unmark <label|*>`
+- feat: action engine (`config.yml`) — run `console` / `player` / `message` / `broadcast` actions on tick, on end, or on a mark
+- feat: condition syntax — `%placeholder% OP value` with `== != > < >= <=`, plus `%divisible_by_<n>%` for interval rewards
+- feat: scope-aware action audience — global → everyone, player → the owner, team → online members
+- feat: JSON persistence (`data.json`) — every instance and mark survives restarts
+- feat: full command suite under `/aevum` — `create`, `add`, `remove`, `set`, `status`, `pause`, `resume`, `reset`, `mark`, `marks`, `unmark`, `list`, `delete`, `help`, `reload`
+- feat: `/aevum <type> list` — list every timer/stopwatch with its scope and instance count
+- feat: paginated `/aevum help`
+- feat: full tab-completion — names, scopes (`global/player/team`) and targets (`@all`, players, teams)
+- feat: configurable messages (`messages.yml`) with `#RRGGBB` hex color support
+- feat: PlaceholderAPI expansion — `%aevum_<type>_<name>_time/seconds/status%` and `_mark_<label>%` (resolves to the viewing player's instance or their team's)
+- feat: developer API (`AevumAPI` + `ScopedId`) — create, control, and mark instances from your own plugin
+- feat: Bukkit events — `TimerStartEvent` / `TimerTickEvent` / `TimerEndEvent` / `TimerMarkEvent` and the `Stopwatch*` equivalents, each carrying name, scope and owner
+- feat: tick handlers — lightweight per-second callbacks via `AevumAPI.onTimerTick` / `onStopwatchTick`

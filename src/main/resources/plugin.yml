@@ -1,0 +1,30 @@
+main: dev.drygo.aevum.Aevum
+name: Aevum
+version: ${version}
+api-version: 1.20
+authors:
+  - 33drygo
+description: Create, manage, and track timers and stopwatches.
+website: https://modrinth.com/plugin/aevum-was-taken
+softdepend: [PlaceholderAPI, Stella]
+commands:
+  aevum:
+    description: Aevum main command.
+    usage: /aevum
+permissions:
+  aevum.admin:
+    description: Grants access to all Aevum features.
+    default: op
+    children:
+      aevum.timer: true
+      aevum.stopwatch: true
+      aevum.reload: true
+  aevum.timer:
+    description: Access to the timer commands.
+    default: op
+  aevum.stopwatch:
+    description: Access to the stopwatch commands.
+    default: op
+  aevum.reload:
+    description: Allows reloading the configuration.
+    default: op

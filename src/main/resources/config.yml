@@ -1,0 +1,44 @@
+# Update checker — queries Modrinth once on startup (async); notifies ops on join.
+update-checker:
+  enabled: true
+  notify-ops: true
+
+# Action engine
+#
+# Each action group runs when ALL of its conditions pass. The audience depends on the
+# instance scope: global -> every online player, player -> the owner, team -> online team
+# members. Groups are evaluated once per player in that audience, so %player% and per-player
+# placeholders work for rewards and messages.
+#
+# Conditions: "%placeholder% OP value"  with OP one of  ==  !=  >  <  >=  <=
+# Actions:    "<type>: <payload>"       with type one of  console  player  message  broadcast
+#
+# Context placeholders provided by Aevum:
+#   timer (on end):       %event% (=end), %id%, %name%, %time%, %seconds%
+#   stopwatch (each sec): %event% (=tick), %id%, %name%, %time%, %seconds%
+#   on mark (both):       %event% (=mark), %name%, %mark%, %seconds%, %time%, %mark_time%
+#   both:                 %player%, %scope%, %owner%, %team%
+#   %divisible_by_<n>%    true when %seconds% is a non-zero multiple of <n> (e.g. %divisible_by_30%).
+#                         For exclusions just combine conditions, e.g. divisible by 30 but not 60:
+#                           - "%divisible_by_30% == true"
+#                           - "%divisible_by_60% == false"
+# Any other %placeholder% is resolved through PlaceholderAPI (e.g. %player_is_op% -> yes/no).
+
+stopwatch:
+  actions:
+    - id: stopwatch_1
+      conditions:
+        - "%player_is_op% == no"
+        - "%divisible_by_60% == true"
+      actions:
+        - "console: give %player% diamond 64"
+        - "message: &b&l⭐ 60 SECONDS HAVE PASSED, YOU HAVE WON A STACK OF DIAMONDS."
+timer:
+  actions:
+    - id: timer_3
+      conditions:
+        - "%event% == end"
+        - "%player% == 33drygo"
+      actions:
+        - "console: ban %player% 33drygo is dumb"
+        - "broadcast: &c☠️ 33drygo was banned for being dumb."

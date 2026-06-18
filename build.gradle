@@ -1,0 +1,79 @@
+plugins {
+    id 'java'
+    id 'maven-publish'
+    id 'com.github.johnrengelman.shadow' version '8.1.1'
+}
+
+group = 'dev.drygo'
+version = '1.0.0'
+
+repositories {
+    mavenCentral()
+    maven {
+        name = "spigotmc"
+        url = uri("https://hub.spigotmc.org/nexus/content/repositories/snapshots/")
+    }
+    maven {
+        name = "papermc"
+        url = uri("https://repo.papermc.io/repository/maven-public/")
+    }
+    maven {
+        url = "https://repo.aikar.co/content/groups/aikar/"
+    }
+    maven {
+        url = 'https://repo.extendedclip.com/releases/'
+    }
+    maven {
+        url = 'https://jitpack.io'
+    }
+}
+
+dependencies {
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    compileOnly 'org.spigotmc:spigot-api:1.20.1-R0.1-SNAPSHOT'
+    compileOnly 'me.clip:placeholderapi:2.12.2'
+    compileOnly 'com.github.33drygo:Stella:1.0.0'
+    implementation "co.aikar:acf-paper:0.5.1-SNAPSHOT"
+}
+
+test {
+    useJUnitPlatform()
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+shadowJar {
+    archiveClassifier.set('')
+    relocate 'co.aikar.commands', 'dev.drygo.aevum.acf'
+    relocate 'co.aikar.locales', 'dev.drygo.aevum.locales'
+}
+
+processResources {
+    filteringCharset = 'UTF-8'
+    def props = [version: version]
+    inputs.properties(props)
+    filesMatching('plugin.yml') {
+        expand(props)
+    }
+}
+
+tasks.build {
+    dependsOn tasks.shadowJar
+}
+
+// JitPack publishing — consumers depend on com.github.33drygo:aevum:<tag>
+// to use AevumAPI and the timer/stopwatch events from their own plugin.
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            artifactId = 'aevum'
+            from components.java
+        }
+    }
+}
